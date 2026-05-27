@@ -1,6 +1,6 @@
 # Phase D Stories — JPetStore-6 CI/CD + Observability (Final phase of the experiment)
 
-> **Status:** READY FOR DEV
+> **Status:** DONE — Phase D certified complete by QA on 2026-05-27 with documented gaps. Full retro at [`phase-d-verify-evidence.md`](./phase-d-verify-evidence.md). **Cross-experiment retro (primary experiment deliverable)** at [`cross-experiment-retro.md`](./cross-experiment-retro.md).
 > **Created by:** SM (Bob), 2026-05-27. Same compact-batched format as Phase B/C.
 > **Upstream:** [`prd-phase-d.md`](./prd-phase-d.md), [`architecture-phase-d-observability.md`](./architecture-phase-d-observability.md), [`project-brief-phase-d.md`](./project-brief-phase-d.md)
 > **Token cap (PD-Q2):** 500k

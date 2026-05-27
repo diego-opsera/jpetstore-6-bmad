@@ -30,5 +30,12 @@ jobs:
           cache: ${{ matrix.cache }}
           distribution: ${{ matrix.distribution }}
           java-version: ${{ matrix.java }}
-      - name: Test with Maven
-        run: ./mvnw test --batch-mode --no-transfer-progress --show-version -D"license.skip=true"
+      - name: Verify with Maven (license, coverage, OWASP, SBOM, tests)
+        run: ./mvnw verify --batch-mode --no-transfer-progress --show-version
+      - name: Upload SBOM artifact
+        if: success() && matrix.java == '21' && matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jpetstore-sbom
+          path: target/bom.json
+          if-no-files-found: warn

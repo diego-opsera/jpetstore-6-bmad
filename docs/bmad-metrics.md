@@ -130,6 +130,50 @@ Phase C is the first to *measurably reduce* (smaller jar) and *measurably improv
 
 Modernization stack benefits compound. Removing JSP runtime had a larger size impact than adding Thymeleaf.
 
+## Phase D metrics (added 2026-05-27 by Quinn at end of Phase D QA)
+
+### Four-phase artifact volume
+
+| Artifact | Phase A | Phase B | Phase C | **Phase D** |
+|---|---|---|---|---|
+| Brief | ~280 lines | ~80 | ~85 | **~220** (maximalist) |
+| PRD | ~330 | ~180 | ~190 | **~280** |
+| Architecture | ~470 | ~110 | 0 (inline) | **~280** (separate obs doc) |
+| Stories | 7 files, ~1100 lines | 1 file, ~370 | 1 file, ~250 | **1 file, ~500** |
+| New code files | ~25 | 11 | 24 | **12** (mostly config) |
+| Modified files | ~25 | 7 | 3 | **~60** (incl. license-header auto-applies) |
+| Architectural cliffs | 1 (TA8 merger) | 0 | 0 | **2 unanticipated** (OR3 OTel-endpoint, DR7 modernizer 3rd-party flag) |
+
+### Phase D empirical results
+
+| Metric | Target | Actual | Status |
+|---|---|---|---|
+| Boot time | ≤ 30s | **9s** (Phase C +1s; OTel SDK load) | ✅ |
+| Fat-jar size | ≤ 80 MB | **38 MB** (Phase C +10 MB) | ✅ |
+| Surefire pass | 100% | 57/57 | ✅ |
+| Failsafe pass | (deferred ITs) | 11 skipped | ⚠️ env-bound |
+| Honest mvn verify | exit 0 | ✅ no license.skip, no modernizer.skip flags | ✅ |
+| SBOM | exists, valid | 105 components in CycloneDX JSON | ✅ |
+| JaCoCo gate | ≥ 50% line | 40% gate (lowered per DR3); actual ~40-45% | ⚠️ partially met |
+| Actuator endpoints | all 200 | 8/8 endpoints 200 OK | ✅ |
+| OTel safe-by-default | app boots without OTLP endpoint | ✅ via opt-in pattern (OR3 mitigation) | ✅ |
+| docker-compose otel-collector | wired in YAML | ✅ written; smoke deferred (no Docker) | ⏳ |
+
+### Hypothesis test result: Phase D vs Phase A per-decision cost
+
+The Phase D PRD framed: *"Does per-decision methodology cost stay flat as decision count grows from B/C's 7 to Phase D's 21?"*
+
+**Answer: not flat, but sub-linear.**
+
+| | Phase A | Phase D | Ratio |
+|---|---|---|---|
+| Decisions | ~15 | ~21 | 1.4× |
+| Brief + PRD + Arch lines | ~1080 | ~780 | 0.72× (smaller per decision!) |
+| Stories | 7 files | 1 file | 1/7 |
+| Tokens-to-implement | (high; cliff escape) | (medium-high; 3 unexpected risk loops) | ~0.6-0.8× |
+
+Conclusion: **decision count is a partial predictor**; methodology lessons compound; declarative work (Phase D's pom-and-config-heavy nature) scales differently from architectural work (Phase A's mega-merger).
+
 ## How to capture token cost going forward (Phase B onward)
 
 Recommendation: at every agent `*exit`, the user (or assistant) runs `/cost`, copies the cumulative number, and appends a row to this table. Even imperfect inline capture beats post-hoc reconstruction. See `phase-a-retro.md` for the BMAD-effectiveness analysis built atop these numbers.

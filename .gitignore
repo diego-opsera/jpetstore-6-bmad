@@ -8,5 +8,8 @@
 .mvn/wrapper/maven-wrapper.jar
 *.releaseBackup
 *.properties
+# Spring Boot application config — these ARE source, not secrets.
+!src/main/resources/application*.properties
+!src/test/resources/application*.properties
 .env
 .github/keys/
