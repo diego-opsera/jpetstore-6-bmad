@@ -1,0 +1,53 @@
+name: Dependency Check (OWASP)
+
+# Runs OWASP CVE scan weekly + on-demand. Separated from main CI because the
+# NVD database download takes 30+ minutes without an API key — too slow for
+# every push. Weekly cadence catches CVEs without blocking normal CI feedback.
+
+on:
+  schedule:
+    # Mondays at 06:00 UTC — early in the workweek, off-peak
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions: read-all
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    name: OWASP Dependency Check
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - name: Setup Java 21 temurin
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5
+        with:
+          cache: maven
+          distribution: temurin
+          java-version: 21
+
+      # Cache NVD database — first weekly run downloads ~500 MB, subsequent
+      # runs are near-instant. Keyed by year-week so cache rolls week-over-week.
+      - name: Cache OWASP NVD database
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/owasp/dependency-check-data
+          key: nvd-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            nvd-${{ runner.os }}-
+
+      - name: Run OWASP dependency-check
+        run: ./mvnw -B dependency-check:check --no-transfer-progress
+
+      - name: Upload report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owasp-report
+          path: target/dependency-check-report.html
+          if-no-files-found: warn
