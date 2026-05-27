@@ -11,5 +11,7 @@
 # Spring Boot application config — these ARE source, not secrets.
 !src/main/resources/application*.properties
 !src/test/resources/application*.properties
+# Maven Wrapper config — required for ./mvnw to bootstrap (esp. in CI).
+!.mvn/wrapper/maven-wrapper.properties
 .env
 .github/keys/
