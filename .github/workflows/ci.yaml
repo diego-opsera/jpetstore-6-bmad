@@ -28,7 +28,7 @@ jobs:
         run: ./mvnw verify --batch-mode --no-transfer-progress --show-version -Ddependency-check.skip=true
       - name: Upload SBOM artifact
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jpetstore-sbom
           path: target/bom.json
