@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<h2>My Orders</h2>
+
+<table>
+  <tr>
+    <th>Order ID</th>
+    <th>Date</th>
+    <th>Total Price</th>
+  </tr>
+  <tr th:each="order : ${orderList}">
+    <td><a th:href="@{/order/{id}(id=${order.orderId})}" th:text="${order.orderId}">id</a></td>
+    <td th:text="${#dates.format(order.orderDate, 'yyyy/MM/dd hh:mm:ss')}">date</td>
+    <td th:text="${'$' + #numbers.formatDecimal(order.totalPrice, 1, 2)}">$0.00</td>
+  </tr>
+</table>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

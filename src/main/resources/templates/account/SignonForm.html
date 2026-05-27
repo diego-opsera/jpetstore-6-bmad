@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div id="Catalog">
+  <form th:action="@{/account}" method="post">
+    <p>Please enter your username and password.</p>
+    <p>Username:<input type="text" name="username" value="j2ee"/> <br/>
+      Password:<input type="password" name="password" value="j2ee"/></p>
+    <button type="submit" name="signon">Login</button>
+  </form>
+  Need a user name and password? <a th:href="@{/account/new}">Register Now!</a>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

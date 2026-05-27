@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div id="BackLink">
+  <a th:href="@{/catalog/product/{id}(id=${product.productId})}">
+    Return to <span th:text="${product.productId}"></span>
+  </a>
+</div>
+
+<div id="Catalog">
+  <table>
+    <tr><td th:text="${product.description}">desc</td></tr>
+    <tr><td><b th:text="${item.itemId}">id</b></td></tr>
+    <tr>
+      <td><b><font size="4">
+        <span th:text="${item.attribute1}"></span>
+        <span th:text="${item.attribute2}"></span>
+        <span th:text="${item.attribute3}"></span>
+        <span th:text="${item.attribute4}"></span>
+        <span th:text="${item.attribute5}"></span>
+        <span th:text="${product.name}"></span>
+      </font></b></td>
+    </tr>
+    <tr><td th:text="${product.name}">name</td></tr>
+    <tr>
+      <td>
+        <th:block th:if="${item.quantity <= 0}">Back ordered.</th:block>
+        <th:block th:if="${item.quantity > 0}">
+          <span th:text="${item.quantity}"></span> in stock.
+        </th:block>
+      </td>
+    </tr>
+    <tr><td th:text="${'$' + #numbers.formatDecimal(item.listPrice, 1, 2)}">$0.00</td></tr>
+    <tr>
+      <td>
+        <a class="Button" th:href="@{/cart/add(workingItemId=${item.itemId})}">Add to Cart</a>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

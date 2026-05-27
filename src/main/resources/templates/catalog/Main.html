@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div id="Welcome">
+  <div id="WelcomeContent">
+    <th:block th:if="${session.accountBean != null and session.accountBean.authenticated}">
+      Welcome <span th:text="${session.accountBean.account.firstName}"></span>!
+    </th:block>
+  </div>
+</div>
+
+<div id="Main">
+  <div id="Sidebar">
+    <div id="SidebarContent">
+      <a th:href="@{/catalog/category/FISH}"><img th:src="@{/images/fish_icon.gif}"/></a> <br/>
+      Saltwater, Freshwater <br/>
+      <a th:href="@{/catalog/category/DOGS}"><img th:src="@{/images/dogs_icon.gif}"/></a> <br/>
+      Various Breeds <br/>
+      <a th:href="@{/catalog/category/CATS}"><img th:src="@{/images/cats_icon.gif}"/></a> <br/>
+      Various Breeds, Exotic Varieties <br/>
+      <a th:href="@{/catalog/category/REPTILES}"><img th:src="@{/images/reptiles_icon.gif}"/></a> <br/>
+      Lizards, Turtles, Snakes <br/>
+      <a th:href="@{/catalog/category/BIRDS}"><img th:src="@{/images/birds_icon.gif}"/></a> <br/>
+      Exotic Varieties
+    </div>
+  </div>
+
+  <div id="MainImage">
+    <div id="MainImageContent">
+      <map name="estoremap">
+        <area alt="Birds" coords="72,2,280,250" th:href="@{/catalog/category/BIRDS}" shape="RECT"/>
+        <area alt="Fish" coords="2,180,72,250" th:href="@{/catalog/category/FISH}" shape="RECT"/>
+        <area alt="Dogs" coords="60,250,130,320" th:href="@{/catalog/category/DOGS}" shape="RECT"/>
+        <area alt="Reptiles" coords="140,270,210,340" th:href="@{/catalog/category/REPTILES}" shape="RECT"/>
+        <area alt="Cats" coords="225,240,295,310" th:href="@{/catalog/category/CATS}" shape="RECT"/>
+        <area alt="Birds" coords="280,180,350,250" th:href="@{/catalog/category/BIRDS}" shape="RECT"/>
+      </map>
+      <img height="355" th:src="@{/images/splash.gif}" align="middle" usemap="#estoremap" width="350"/>
+    </div>
+  </div>
+
+  <div id="Separator">&nbsp;</div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

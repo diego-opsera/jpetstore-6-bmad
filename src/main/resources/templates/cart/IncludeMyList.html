@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="myList">
+  <th:block th:if="${session.accountBean?.myList != null and not #lists.isEmpty(session.accountBean.myList)}">
+    <p>Pet Favorites <br/>
+      Shop for more of your favorite pets here.</p>
+    <ul>
+      <li th:each="product : ${session.accountBean.myList}">
+        <a th:href="@{/catalog/product/{id}(id=${product.productId})}" th:text="${product.name}">name</a>
+        (<span th:text="${product.productId}"></span>)
+      </li>
+    </ul>
+  </th:block>
+</div>
+
+</body>
+</html>

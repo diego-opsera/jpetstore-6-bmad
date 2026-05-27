@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div id="BackLink"><a th:href="@{/catalog}">Return to Main Menu</a></div>
+
+<div id="Catalog">
+  <div id="Cart">
+    <h2>Shopping Cart</h2>
+    <form th:action="@{/cart}" method="post">
+      <table>
+        <tr>
+          <th><b>Item ID</b></th>
+          <th><b>Product ID</b></th>
+          <th><b>Description</b></th>
+          <th><b>In Stock?</b></th>
+          <th><b>Quantity</b></th>
+          <th><b>List Price</b></th>
+          <th><b>Total Cost</b></th>
+          <th>&nbsp;</th>
+        </tr>
+
+        <tr th:if="${cart.numberOfItems == 0}">
+          <td colspan="8"><b>Your cart is empty.</b></td>
+        </tr>
+
+        <tr th:each="cartItem : ${cart.cartItems}">
+          <td><a th:href="@{/catalog/item/{id}(id=${cartItem.item.itemId})}" th:text="${cartItem.item.itemId}">id</a></td>
+          <td th:text="${cartItem.item.product.productId}">pid</td>
+          <td>
+            <span th:text="${cartItem.item.attribute1}"></span>
+            <span th:text="${cartItem.item.attribute2}"></span>
+            <span th:text="${cartItem.item.attribute3}"></span>
+            <span th:text="${cartItem.item.attribute4}"></span>
+            <span th:text="${cartItem.item.attribute5}"></span>
+            <span th:text="${cartItem.item.product.name}"></span>
+          </td>
+          <td th:text="${cartItem.inStock}">true</td>
+          <td><input type="text" size="3" th:name="${cartItem.item.itemId}" th:value="${cartItem.quantity}"/></td>
+          <td th:text="${'$' + #numbers.formatDecimal(cartItem.item.listPrice, 1, 2)}">$0.00</td>
+          <td th:text="${'$' + #numbers.formatDecimal(cartItem.total, 1, 2)}">$0.00</td>
+          <td>
+            <button type="submit" class="Button" name="removeItemFromCart"
+                    th:value="${cartItem.item.itemId}"
+                    th:onclick="|this.form.workingItemId.value='${cartItem.item.itemId}';|">Remove</button>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="7">Sub Total: $<span th:text="${#numbers.formatDecimal(cart.subTotal, 1, 2)}">0.00</span>
+            <button type="submit" name="updateCartQuantities">Update Cart</button>
+          </td>
+          <td>&nbsp;</td>
+        </tr>
+      </table>
+      <input type="hidden" name="workingItemId" value=""/>
+    </form>
+    <a class="Button" th:href="@{/order/new}" th:if="${cart.numberOfItems > 0}">Proceed to Checkout</a>
+  </div>
+
+  <div id="MyList">
+    <div th:if="${session.accountBean != null and session.accountBean.authenticated and session.accountBean.account.listOption}"
+         th:replace="~{cart/IncludeMyList :: myList}"></div>
+  </div>
+
+  <div id="Separator">&nbsp;</div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

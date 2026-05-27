@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div id="BackLink"><a th:href="@{/catalog}">Return to Main Menu</a></div>
+
+<div id="Catalog">
+  <h2 th:text="${category?.name}">Category Name</h2>
+
+  <table>
+    <tr>
+      <th>Product ID</th>
+      <th>Name</th>
+    </tr>
+    <tr th:each="product : ${productList}">
+      <td><a th:href="@{/catalog/product/{id}(id=${product.productId})}" th:text="${product.productId}">ID</a></td>
+      <td th:text="${product.name}">Name</td>
+    </tr>
+  </table>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

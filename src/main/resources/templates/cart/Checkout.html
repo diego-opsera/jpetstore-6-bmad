@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div id="BackLink"><a th:href="@{/cart}">Return to Shopping Cart</a></div>
+
+<div id="Catalog">
+  <table>
+    <tr>
+      <td>
+        <h2>Checkout Summary</h2>
+        <table>
+          <tr>
+            <td><b>Item ID</b></td>
+            <td><b>Product ID</b></td>
+            <td><b>Description</b></td>
+            <td><b>In Stock?</b></td>
+            <td><b>Quantity</b></td>
+            <td><b>List Price</b></td>
+            <td><b>Total Cost</b></td>
+          </tr>
+          <tr th:each="cartItem : ${cart.cartItems}">
+            <td><a th:href="@{/catalog/item/{id}(id=${cartItem.item.itemId})}" th:text="${cartItem.item.itemId}">id</a></td>
+            <td th:text="${cartItem.item.product.productId}">pid</td>
+            <td>
+              <span th:text="${cartItem.item.attribute1}"></span>
+              <span th:text="${cartItem.item.attribute2}"></span>
+              <span th:text="${cartItem.item.attribute3}"></span>
+              <span th:text="${cartItem.item.attribute4}"></span>
+              <span th:text="${cartItem.item.attribute5}"></span>
+              <span th:text="${cartItem.item.product.name}"></span>
+            </td>
+            <td th:text="${cartItem.inStock}">true</td>
+            <td th:text="${cartItem.quantity}">1</td>
+            <td th:text="${'$' + #numbers.formatDecimal(cartItem.item.listPrice, 1, 2)}">$0.00</td>
+            <td th:text="${'$' + #numbers.formatDecimal(cartItem.total, 1, 2)}">$0.00</td>
+          </tr>
+          <tr>
+            <td colspan="7">Sub Total: $<span th:text="${#numbers.formatDecimal(cart.subTotal, 1, 2)}">0.00</span></td>
+          </tr>
+        </table>
+      </td>
+      <td>&nbsp;</td>
+    </tr>
+  </table>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

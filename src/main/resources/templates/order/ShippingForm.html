@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div id="Catalog">
+  <form th:action="@{/order}" method="post">
+    <table>
+      <tr><th colspan="2">Shipping Address</th></tr>
+      <tr><td>First name:</td><td><input type="text" name="order.shipToFirstName" th:value="${order?.shipToFirstName}"/></td></tr>
+      <tr><td>Last name:</td><td><input type="text" name="order.shipToLastName" th:value="${order?.shipToLastName}"/></td></tr>
+      <tr><td>Address 1:</td><td><input type="text" size="40" name="order.shipAddress1" th:value="${order?.shipAddress1}"/></td></tr>
+      <tr><td>Address 2:</td><td><input type="text" size="40" name="order.shipAddress2" th:value="${order?.shipAddress2}"/></td></tr>
+      <tr><td>City:</td><td><input type="text" name="order.shipCity" th:value="${order?.shipCity}"/></td></tr>
+      <tr><td>State:</td><td><input type="text" size="4" name="order.shipState" th:value="${order?.shipState}"/></td></tr>
+      <tr><td>Zip:</td><td><input type="text" size="10" name="order.shipZip" th:value="${order?.shipZip}"/></td></tr>
+      <tr><td>Country:</td><td><input type="text" size="15" name="order.shipCountry" th:value="${order?.shipCountry}"/></td></tr>
+    </table>
+    <button type="submit" name="newOrder">Continue</button>
+  </form>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

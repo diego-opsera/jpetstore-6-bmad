@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<div id="Content">
+  <ul th:if="${messages != null and not #lists.isEmpty(messages)}" class="messages">
+    <li th:each="m : ${messages}" th:text="${m}"></li>
+  </ul>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

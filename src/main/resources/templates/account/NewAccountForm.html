@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div id="Catalog">
+  <form th:action="@{/account}" method="post">
+    <h3>User Information</h3>
+    <table>
+      <tr><td>User ID:</td><td><input type="text" name="username"/></td></tr>
+      <tr><td>New password:</td><td><input type="text" name="password"/></td></tr>
+      <tr><td>Repeat password:</td><td><input type="text" name="repeatedPassword"/></td></tr>
+    </table>
+
+    <div th:replace="~{account/IncludeAccountFields :: accountFields}"></div>
+
+    <button type="submit" name="newAccount">Save Account Information</button>
+  </form>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
