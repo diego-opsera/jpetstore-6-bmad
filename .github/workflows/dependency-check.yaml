@@ -34,7 +34,7 @@ jobs:
       # Cache NVD database — first weekly run downloads ~500 MB, subsequent
       # runs are near-instant. Keyed by year-week so cache rolls week-over-week.
       - name: Cache OWASP NVD database
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.m2/repository/org/owasp/dependency-check-data
           key: nvd-${{ runner.os }}-${{ github.run_id }}
