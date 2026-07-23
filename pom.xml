@@ -61,7 +61,7 @@
     <java.version>17</java.version>
     <java.release.version>17</java.release.version>
 
-    <spring-boot.version>3.4.0</spring-boot.version>
+    <spring-boot.version>4.0.6</spring-boot.version>
     <mybatis-spring-boot.version>3.0.4</mybatis-spring-boot.version>
     <hsqldb.version>2.7.4</hsqldb.version>
     <module.name>org.mybatis.jpetstore</module.name>
